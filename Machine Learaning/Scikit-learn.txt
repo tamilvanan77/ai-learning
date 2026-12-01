@@ -1,0 +1,16 @@
+Function or method	        Purpose
+
+
+train_test_split()	        Split data
+
+LinearRegression()	        Create a regression model
+
+.fit()	                    Train a model
+
+.predict()	                Make predictions
+
+.score()	                Evaluate a model using its estimator-specific score
+
+accuracy_score()	        Calculate classification accuracy
+
+confusion_matrix()	        Summarize classification predictions
