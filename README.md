@@ -1,61 +1,82 @@
-# AI Learning 🚀
+# AI Learning
 
-Welcome to the **AI Learning** repository! This repository documents a hands-on journey through Python programming, data analysis, visualization, and mathematical foundations for AI and Data Science.
+Welcome to the **AI Learning** repository. It documents a hands-on journey through Python programming, data analysis, visualization, machine learning, and mathematical foundations for AI and data science.
 
----
+## Curriculum
 
-## 📌 Daily Breakdown & Curriculum
-
-| Day | Topic | Highlights / Mini Projects |
+| Days | Topics | Examples |
 |---|---|---|
-| 📖 **Day 1** | **Python Intro & Basic I/O** | Welcome scripts, basic inputs (`name`, `age`, `college`) and string formatting. |
-| 📖 **Day 2** | **Data Types & Practical Apps** | BMI Calculator, Temperature Converter (Celsius to Fahrenheit), Student Profile builder, Basic Arithmetic Calculator. |
-| 📖 **Day 3** | **Conditional Logic & Decision Making** | Voting Eligibility, Number Comparisons, Grade Evaluation, Heart Rate Monitor, and an Interactive ATM Banking System. |
-| 📖 **Day 4** | **Loops & Iteration** | Multiplication Tables, Summation Series, Factorial Calculation, Pattern Printing (Star pyramids), and Password Attempt Security logic. |
-| 📖 **Day 5** | **Modular Functions** | Functions with parameters & return values, Modular Calculator, Even/Odd verifier, 5-Subject Student Mark & Average Calculator. |
-| 📖 **Day 6** | **Lists & Sequence Processing** | List manipulation, indexing, appending, list-based average calculator, pass/fail filter, even/odd number extractors. |
-| 📖 **Day 7** | **Dictionaries & Data Mapping** | Key-value store operations, grade lookup system, dictionary update routines, and list-of-dictionaries batch iteration. |
-| 📖 **Day 8** | **Dictionary Processing & Transformations** | Dynamic dictionary modification routines, bulk grade assignment function (`add_grade`). |
-| 📖 **Day 9** | **Data Analysis Foundation** | Data analysis over student datasets (list of dictionaries), pass/fail counting, average calculation, highest/lowest mark identification. |
-| 📖 **Day 10** | **Complete Student Data Analysis System** | Full-fledged Student Analytics Tool featuring grade calculation, top/lowest scoring student tracking, pass/fail counts, and formatted summary reporting. |
-| 📖 **Days 11–13** | **Student Data Practice** | Filtering student records, identifying failed and high-performing students, and calculating summary statistics. |
-| 📖 **Days 14–20** | **NumPy Fundamentals** | Arrays, Boolean filtering, two-dimensional datasets, arithmetic, scoring, and normalization. |
-| 📖 **Days 21–27** | **Pandas Fundamentals** | DataFrames, data selection and analysis, grouping, feature engineering, and categorical mapping. |
-| 📖 **Days 28–31** | **Working with Data Files** | Reading CSV and Excel datasets, analyzing student results, and handling missing values. |
-| 📖 **Days 32–40** | **Data Visualization** | Matplotlib and Seaborn charts, including line, histogram, scatter, pie, heatmap, and box plots. |
+| 1-5 | Python fundamentals | Basic I/O, data types, conditionals, loops, and functions |
+| 6-10 | Python data structures and analysis | Lists, dictionaries, student records, grades, and summary statistics |
+| 11-13 | Student data practice | Filtering records and calculating student statistics |
+| 14-20 | NumPy | Arrays, Boolean filtering, two-dimensional data, arithmetic, and normalization |
+| 21-27 | pandas | DataFrames, selection, analysis, grouping, feature engineering, and categorical mapping |
+| 28-31 | Data files | Reading CSV and Excel data and handling missing values |
+| 32-40 | Data visualization | Matplotlib and Seaborn charts, including line, histogram, scatter, pie, heatmap, and box plots |
+| Additional exercises | Machine learning | Train/test splits, linear and logistic regression, and prediction examples |
+| Additional exercises | Mathematics for AI | Probability, distributions, correlation, vectors, matrices, confidence intervals, and shape |
 
----
+## Repository structure
 
-## 📂 Repository Structure
-
-- `day1.py`–`day40.py`: Daily Python, NumPy, pandas, and visualization exercises.
-- `Mathematics for AI/`: Scripts and notes on probability, distributions, correlation, vectors, matrices, and shape.
-- `csv files/` and `Excel files/`: Sample student datasets used by the data analysis exercises.
-- `std_analysis.py` and the generated CSV/XLSX files: Student data analysis and outputs.
-- `matplotlip.txt`, `num_formula.txt`, and `pandas_formula.txt`: Reference notes.
-- `README.md`: Project overview and setup instructions.
-
----
-
-## 🛠️ How to Run
-
-Requirements: **Python 3.x**. The NumPy, pandas, visualization, and Excel lessons use third-party packages. Install them with:
-
-```bash
-python -m pip install numpy pandas matplotlib seaborn openpyxl
+```text
+.
+├── day1.py ... day40.py        # Daily Python, data analysis, and visualization lessons
+├── csv files/
+│   ├── student.csv
+│   └── students.csv
+├── Excel files/
+│   ├── student.xlsx
+│   └── students.xlsx
+├── Machine Learaning/          # Machine-learning examples and Scikit-learn notes
+│   ├── ai.py
+│   ├── combaine_linear_train_test.py
+│   ├── demo.py
+│   ├── linear_regression.py
+│   ├── logistic_regression.py
+│   ├── Scikit-learn.txt
+│   ├── Split_data.py
+│   └── train_test_split.py
+├── Mathematics for AI/         # Mathematical examples and reference notes
+│   ├── Confidence_Interval.py
+│   ├── correlation.py
+│   ├── Distribution.py
+│   ├── dot.py
+│   ├── matrix.py
+│   ├── mean.py
+│   ├── maths formula.txt
+│   ├── Probability.py
+│   └── shape.py
+├── demo.py
+├── std_analysis.py
+├── department_analysis.xlsx, student_analysis.xlsx, students_cleaned.xlsx
+├── students_output.csv, student_output1.csv
+├── matplotlip.txt, num_formula.txt, pandas_formula.txt
+├── package-lock.json
+└── README.md
 ```
 
-Run a script from the repository root using your terminal. For example:
+The `Machine Learaning` directory name is retained as it currently exists in the repository.
+
+## Setup and running examples
+
+Use Python 3. Install the packages used by the lessons with:
+
+```bash
+python -m pip install numpy pandas matplotlib seaborn openpyxl scikit-learn
+```
+
+Run a script from the repository root. For example:
 
 ```bash
 python day14.py
 python day29.py
 python day40.py
+python "Mathematics for AI/Confidence_Interval.py"
 ```
 
----
+Some scripts prompt for input or display charts.
 
-## 👤 Author
+## Author
 
 **Tamilvanan** ([@tamilvanan77](https://github.com/tamilvanan77))  
 Department of AI & DS (Artificial Intelligence & Data Science)
