@@ -13,7 +13,7 @@ Welcome to the **AI Learning** repository. It documents a hands-on journey throu
 | 21-27 | pandas | DataFrames, selection, analysis, grouping, feature engineering, and categorical mapping |
 | 28-31 | Data files | Reading CSV and Excel data and handling missing values |
 | 32-40 | Data visualization | Matplotlib and Seaborn charts, including line, histogram, scatter, pie, heatmap, and box plots |
-| Additional exercises | Machine learning | Train/test splits, linear and logistic regression, and prediction examples |
+| Additional exercises | Machine learning | Train/test splits, linear, logistic, and decision-tree classification, and prediction examples |
 | Additional exercises | Mathematics for AI | Probability, distributions, correlation, vectors, matrices, confidence intervals, and shape |
 
 ## Repository structure
@@ -31,10 +31,12 @@ Welcome to the **AI Learning** repository. It documents a hands-on journey throu
 │   ├── ai.py
 │   ├── combaine_linear_train_test.py
 │   ├── demo.py
+│   ├── decision_tree.py
 │   ├── linear_regression.py
 │   ├── logistic_regression.py
 │   ├── Scikit-learn.txt
 │   ├── Split_data.py
+│   ├── std_pass_fail_prediction.py
 │   └── train_test_split.py
 ├── Mathematics for AI/         # Mathematical examples and reference notes
 │   ├── Confidence_Interval.py
@@ -72,6 +74,7 @@ python day14.py
 python day29.py
 python day40.py
 python "Mathematics for AI/Confidence_Interval.py"
+python "Machine Learaning/decision_tree.py"
 ```
 
 Some scripts prompt for input or display charts.
