@@ -1,8 +1,10 @@
+
 import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
 from sklearn.cluster import DBSCAN
-from sklearn.preprocessing import StandardScaler
 
-
+# Delivery Location Dataset
 
 latitude = [
     12.9716, 12.9720, 12.9725, 12.9730, 12.9718,
@@ -18,16 +20,59 @@ longitude = [
     75.0000, 82.0000, 78.0000, 79.0000, 80.0000
 ]
 
+# Create DataFrame
 df = pd.DataFrame({
     "latitude": latitude,
     "longitude": longitude
 })
 
-x=df[["latitude","longitude"]]
+# Select features
+x = df[["latitude", "longitude"]]
 
-scaler=StandardScaler()
-x_scater=scaler.fit_transform(x)
-model=DBSCAN(esp=2,min_samples=5)
-prediction = model.fit_predict(x_scater)
-print(model.labels_)
-print(prediction)
+# Convert latitude and longitude to radians
+coordinates = np.radians(x)
+
+# Create DBSCAN model
+earth_radius = 6371
+
+model = DBSCAN(
+    eps=2 / earth_radius,
+    min_samples=5,
+    metric="haversine"
+)
+# Fit and predict
+prediction = model.fit_predict(coordinates)
+
+# Add cluster labels
+df["cluster"] = prediction
+
+print("Cluster Results:")
+print(df)
+
+# Count clusters (excluding noise)
+unique_labels = set(prediction)
+n_clusters = len(unique_labels - {-1})
+
+# Count noise points
+n_noise = np.sum(prediction == -1)
+
+print("Number of clusters:", n_clusters)
+print("Number of noise points:", n_noise)
+
+# Visualize clusters
+plt.figure(figsize=(10, 6))
+
+plt.scatter(
+    df["longitude"],
+    df["latitude"],
+    c=prediction,
+    cmap="viridis",
+    s=80
+)
+
+plt.xlabel("Longitude")
+plt.ylabel("Latitude")
+plt.title("DBSCAN Delivery Location Clustering")
+plt.colorbar(label="Cluster ID")
+plt.grid(True)
+plt.show()
