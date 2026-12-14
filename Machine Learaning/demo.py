@@ -1,46 +1,39 @@
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
 import pandas as pd
-from sklearn.tree import DecisionTreeClassifier
-from sklearn.tree import plot_tree
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score,confusion_matrix
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plot
+# Fitness Center Member Segmentation
 
-#Customer Loan Approval Prediction
+age = [18, 20, 22, 25, 28, 30, 35, 38, 40, 45,
+       21, 24, 27, 32, 42]
 
-income = [20000, 25000, 30000, 35000, 40000,
-          45000, 50000, 55000, 60000, 65000,
-          22000, 32000, 42000, 52000, 62000]
+workout_days = [1, 2, 2, 3, 4, 5, 5, 6, 6, 7,
+                2, 3, 4, 5, 7]
 
-credit_score = [400, 450, 500, 550, 600,
-                650, 700, 750, 800, 850,
-                420, 520, 620, 720, 820]
+monthly_spending = [500, 700, 800, 1000, 1500, 2000, 2200,
+                    2500, 2800, 3000, 750, 1200, 1600,
+                    2100, 3200]
 
-loan_amount = [500000, 450000, 400000, 350000, 300000,
-               250000, 200000, 180000, 150000, 100000,
-               480000, 380000, 280000, 220000, 130000]
+df=pd.DataFrame({"age":age,"workout_days":workout_days,"monthly_spending":monthly_spending})
+x=df[["age","workout_days","monthly_spending"]]
 
-approved = [0, 0, 0, 0, 1,
-            1, 1, 1, 1, 1,
-            0, 0, 1, 1, 1]
+scaler=StandardScaler()
+x_scaler=scaler.fit_transform(x)
+model=KMeans(n_clusters=3,random_state=42,n_init=10)
 
-df=pd.DataFrame({"income":income,"credit_score":credit_score,"loan_amount":loan_amount,"approved":approved})
-x=df[["income","credit_score","loan_amount"]].to_numpy()
-y=df["approved"].to_numpy()
-x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=42)
-model=DecisionTreeClassifier(max_depth=3,random_state=42)
-model.fit(x_train,y_train)
-income_amount=float(input("Enter Your Income :"))
-credit_s=float(input("Enter Your Credit Score :"))
-l_amount=float(input("Enter your loan Amount :"))
-prediction=model.predict([[income_amount,credit_s,l_amount]])
-print("Accuracy",accuracy_score(y_test,model.predict(x_test)))
-print("Confusion Matrix:")
-print(confusion_matrix(y_test,model.predict(x_test)))
-plot_tree(model, filled=True)
-plt.show()
+model.fit(x_scaler)
+df["cluster"]=model.labels_
+print(model.labels_)
+print(model.cluster_centers_)
+print(model.inertia_)
 
-if prediction[0]==1:
-    print("Congratulations! Your loan is approved.")
-else:
-    print("Your loan is Rejected")
-    print("Better Luck next time")
+age=int(input("Enter the age :"))
+w_days=int(input("Enter the Work Days :"))
+m_spending=int(input("Enter the monthly spending :"))
+
+
+new_custmor=pd.DataFrame({"age":age,"w_days":workout_days,"m_spending":monthly_spending})
+new_scaler=scaler.fit_transform(new_custmor)
+prediction=model.predict(new_custmor)
+
+print("The prediction is ",prediction[0])
