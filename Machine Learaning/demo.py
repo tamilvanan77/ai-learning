@@ -1,39 +1,47 @@
-from sklearn.cluster import KMeans
-from sklearn.preprocessing import StandardScaler
+# Student Learning Pattern Analysis
+
 import pandas as pd
-import matplotlib.pyplot as plot
-# Fitness Center Member Segmentation
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+import matplotlib.pyplot as plt
 
-age = [18, 20, 22, 25, 28, 30, 35, 38, 40, 45,
-       21, 24, 27, 32, 42]
+study_hours = [2, 3, 4, 5, 6, 7, 8, 9, 3, 5,
+               6, 8, 4, 7, 9]
 
-workout_days = [1, 2, 2, 3, 4, 5, 5, 6, 6, 7,
-                2, 3, 4, 5, 7]
+attendance = [60, 65, 70, 75, 80, 85, 90, 95, 68, 78,
+              82, 92, 72, 88, 96]
 
-monthly_spending = [500, 700, 800, 1000, 1500, 2000, 2200,
-                    2500, 2800, 3000, 750, 1200, 1600,
-                    2100, 3200]
+assignment_score = [45, 50, 55, 60, 65, 75, 80, 90, 52, 62,
+                    70, 85, 58, 78, 92]
 
-df=pd.DataFrame({"age":age,"workout_days":workout_days,"monthly_spending":monthly_spending})
-x=df[["age","workout_days","monthly_spending"]]
+library_hours = [1, 2, 2, 3, 4, 5, 6, 7, 2, 3,
+                 4, 6, 2, 5, 7]
+
+online_learning = [2, 3, 4, 4, 5, 6, 7, 8, 3, 5,
+                   5, 7, 4, 6, 8]
+
+df = pd.DataFrame({
+    "study_hours": study_hours,
+    "attendance": attendance,
+    "assignment_score": assignment_score,
+    "library_hours": library_hours,
+    "online_learning": online_learning
+})
+
+x=df[["study_hours","attendance","assignment_score","library_hours","online_learning"]]
 
 scaler=StandardScaler()
+model=PCA()
 x_scaler=scaler.fit_transform(x)
-model=KMeans(n_clusters=3,random_state=42,n_init=10)
+result=model.fit_transform(x_scaler)
+print(result)
+print(model.explained_variance_ratio_)
+cumsum=model.explained_variance_ratio_.cumsum()
+print(cumsum)
 
-model.fit(x_scaler)
-df["cluster"]=model.labels_
-print(model.labels_)
-print(model.cluster_centers_)
-print(model.inertia_)
-
-age=int(input("Enter the age :"))
-w_days=int(input("Enter the Work Days :"))
-m_spending=int(input("Enter the monthly spending :"))
-
-
-new_custmor=pd.DataFrame({"age":age,"w_days":workout_days,"m_spending":monthly_spending})
-new_scaler=scaler.fit_transform(new_custmor)
-prediction=model.predict(new_custmor)
-
-print("The prediction is ",prediction[0])
+plt.plot(range(1, len(cumsum) + 1), cumsum, marker="o")
+plt.axhline(y=0.95, linestyle="--")
+plt.xlabel("Principal Component")
+plt.ylabel("Cumulative")
+plt.title("Student Learning Pattern Analysis")
+plt.show()

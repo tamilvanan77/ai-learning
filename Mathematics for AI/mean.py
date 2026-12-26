@@ -33,6 +33,7 @@ else:
 
 marks = [10, 20, 30, 40, 50]
 
+
 # Step 1: Find mean
 mean = sum(marks) / len(marks)
 
