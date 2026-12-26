@@ -30,6 +30,7 @@ Welcome to the **AI Learning** repository. It documents a hands-on journey throu
 ├── Machine Learaning/          # Machine-learning examples and Scikit-learn notes
 │   ├── ai.py
 │   ├── combaine_linear_train_test.py
+│   ├── confusion_matrix.py
 │   ├── cross_validation.py
 │   ├── decision_tree.py
 │   ├── DBSCAN.py
@@ -78,8 +79,9 @@ The `Machine Learaning/` directory includes examples for:
 - Train/test splitting and cross-validation
 - Clustering with K-means, hierarchical clustering, and DBSCAN
 - Dimensionality reduction with PCA
-- Model evaluation such as precision and recall, and ROC curves with AUC
+- Model evaluation such as precision and recall, confusion matrices, and ROC curves with AUC
 - Prediction examples for data such as student pass/fail outcomes and customer loan default
+- Fraud detection using Naive Bayes and a displayed confusion matrix
 
 ## Setup and running examples
 
