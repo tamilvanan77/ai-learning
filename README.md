@@ -13,7 +13,7 @@ Welcome to the **AI Learning** repository. It documents a hands-on journey throu
 | 21-27 | pandas | DataFrames, selection, analysis, grouping, feature engineering, and categorical mapping |
 | 28-31 | Data files | Reading CSV and Excel data and handling missing values |
 | 32-40 | Data visualization | Matplotlib and Seaborn charts, including line, histogram, scatter, pie, heatmap, and box plots |
-| Additional exercises | Machine learning | Train/test splits, linear and logistic regression, and prediction examples |
+| Additional exercises | Machine learning | Splitting, regression, classification, clustering, dimensionality reduction, model validation, and evaluation |
 | Additional exercises | Mathematics for AI | Probability, distributions, correlation, vectors, matrices, confidence intervals, and shape |
 
 ## Repository structure
@@ -30,11 +30,24 @@ Welcome to the **AI Learning** repository. It documents a hands-on journey throu
 ├── Machine Learaning/          # Machine-learning examples and Scikit-learn notes
 │   ├── ai.py
 │   ├── combaine_linear_train_test.py
+│   ├── cross_validation.py
+│   ├── decision_tree.py
+│   ├── DBSCAN.py
 │   ├── demo.py
+│   ├── hierarchical_cluster.py
+│   ├── k_means.py
+│   ├── knn.py
 │   ├── linear_regression.py
 │   ├── logistic_regression.py
+│   ├── naive_bayes.py
+│   ├── pca.py
+│   ├── Precision.py
+│   ├── random_forest.py
+│   ├── ROC_Curve_and_AUC.py
 │   ├── Scikit-learn.txt
 │   ├── Split_data.py
+│   ├── std_pass_fail_prediction.py
+│   ├── support_vector_machine.py
 │   └── train_test_split.py
 ├── Mathematics for AI/         # Mathematical examples and reference notes
 │   ├── Confidence_Interval.py
@@ -56,6 +69,17 @@ Welcome to the **AI Learning** repository. It documents a hands-on journey throu
 ```
 
 The `Machine Learaning` directory name is retained as it currently exists in the repository.
+
+### Machine-learning examples
+
+The `Machine Learaning/` directory includes examples for:
+
+- Regression and classification, including linear regression, logistic regression, decision trees, random forests, Naive Bayes, KNN, and SVM
+- Train/test splitting and cross-validation
+- Clustering with K-means, hierarchical clustering, and DBSCAN
+- Dimensionality reduction with PCA
+- Model evaluation such as precision and recall, and ROC curves with AUC
+- Prediction examples for data such as student pass/fail outcomes and customer loan default
 
 ## Setup and running examples
 
